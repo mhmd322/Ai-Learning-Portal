@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}🤖 توصياتي الذكية{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-6 py-12">
+
+  <h1 class="text-4xl font-extrabold text-center text-indigo-800 mb-10">
+    🤖 منصة الذكاء الاصطناعي للتوصيات التعليمية
+  </h1>
+
+  <!-- مقدمة ذكية -->
+  <div class="bg-indigo-50 border-l-4 border-indigo-500 text-indigo-800 p-4 rounded shadow mb-10 text-center text-lg">
+    👋 مرحباً {{ request.user.first_name }}، لقد قمنا بتحليل نشاطك على المنصة وتحديد المجالات التي يمكنك تحسينها! إليك بعض التوصيات المُخصصة لك:
+  </div>
+
+  {% if recommendations %}
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+    {% for rec in recommendations %}
+    <div class="bg-white border border-gray-200 rounded-xl shadow-lg p-6 hover:shadow-2xl transition transform hover:scale-105">
+      <h2 class="text-xl font-bold text-indigo-700 mb-2">🎯 {{ rec.title }}</h2>
+      <p class="text-gray-600 text-sm mb-3">{{ rec.description|truncatewords:20 }}</p>
+
+      <div class="text-sm text-gray-500 mb-4">
+        📘 التصنيف: {{ rec.category }}<br />
+        ⏱️ المدة التقديرية: {{ rec.estimated_time }} دقيقة
+      </div>
+
+      <a href="{{ rec.link }}" class="inline-block mt-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded shadow font-semibold transition">
+        🚀 ابدأ الآن
+      </a>
+    </div>
+    {% endfor %}
+
+  </div>
+  {% else %}
+  <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 rounded shadow text-center text-lg">
+    🤔 لم نتمكن من توليد توصيات حالياً. أكمل بعض الدروس أو الاختبارات للحصول على توصيات ذكية في المستقبل!
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

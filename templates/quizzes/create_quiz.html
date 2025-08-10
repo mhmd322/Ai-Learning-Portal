@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}➕ إنشاء اختبار جديد{% endblock %}
+
+{% block content %}
+<div class="max-w-xl mx-auto bg-white mt-12 p-8 rounded-lg shadow-lg border border-gray-200">
+  <h2 class="text-2xl font-bold text-indigo-700 mb-6 text-center">➕ إنشاء اختبار جديد</h2>
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="mb-4 text-sm text-white px-4 py-2 rounded {{ message.tags }} {% if message.tags == 'error' %}bg-red-500{% else %}bg-green-500{% endif %}">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+
+  <form method="post" class="space-y-6">
+    {% csrf_token %}
+
+    <div>
+      <label for="title" class="block text-gray-700 font-semibold mb-1">عنوان الاختبار</label>
+      <input type="text" name="title" required
+             placeholder="مثال: اختبار الوحدة الأولى"
+             class="w-full px-4 py-2 rounded border border-gray-300 focus:ring-2 focus:ring-indigo-500" />
+    </div>
+
+    <div>
+      <label for="course" class="block text-gray-700 font-semibold mb-1">اختر الكورس المرتبط</label>
+      <select name="course_id" required
+              class="w-full px-4 py-2 rounded border border-gray-300 focus:ring-2 focus:ring-indigo-500">
+        {% for course in courses %}
+          <option value="{{ course.id }}">{{ course.title }}</option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <div>
+      <label for="duration_minutes" class="block text-gray-700 font-semibold mb-1">مدة الاختبار (بالدقائق)</label>
+      <input type="number" name="duration_minutes" required min="1"
+             class="w-full px-4 py-2 rounded border border-gray-300 focus:ring-2 focus:ring-indigo-500"
+             placeholder="مثال: 20" />
+    </div>
+
+    <button type="submit" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded font-bold transition">
+      🧠 إنشاء الاختبار
+    </button>
+  </form>
+</div>
+{% endblock %}

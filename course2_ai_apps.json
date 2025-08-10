@@ -1,0 +1,70 @@
+[
+  {
+    "model": "courses.course",
+    "pk": 2,
+    "fields": {
+      "title": "تطبيقات الذكاء الاصطناعي",
+      "description": "هذا الكورس يغطي مجالات استخدام الذكاء الاصطناعي مثل الرؤية الحاسوبية، معالجة اللغة الطبيعية، والروبوتات.",
+      "instructor": 1,
+      "created_at": "2025-08-02T10:00:00Z"
+    }
+  },
+  {
+    "model": "courses.lesson",
+    "pk": 3,
+    "fields": {
+      "course": 2,
+      "title": "الرؤية الحاسوبية",
+      "content": "الرؤية الحاسوبية تهدف إلى تمكين الأنظمة من فهم الصور والفيديوهات كما يفعل الإنسان.",
+      "order": 1,
+      "created_at": "2025-08-02T10:00:00Z"
+    }
+  },
+  {
+    "model": "courses.lesson",
+    "pk": 4,
+    "fields": {
+      "course": 2,
+      "title": "معالجة اللغة الطبيعية",
+      "content": "تستخدم NLP لتمكين الحواسيب من فهم اللغة البشرية وتحليلها والترجمة والتفاعل معها.",
+      "order": 2,
+      "created_at": "2025-08-02T10:00:00Z"
+    }
+  },
+  {
+    "model": "quizzes.quiz",
+    "pk": 2,
+    "fields": {
+      "lesson": 3,
+      "title": "اختبار الوحدة الثانية",
+      "duration_minutes": 12,
+      "created_at": "2025-08-02T10:00:00Z"
+    }
+  },
+  {
+    "model": "quizzes.question",
+    "pk": 3,
+    "fields": {
+      "quiz": 2,
+      "text": "ما هو الهدف من الرؤية الحاسوبية؟",
+      "option_1": "قراءة النصوص",
+      "option_2": "فهم الصور والفيديو",
+      "option_3": "تشغيل الصوت",
+      "option_4": "ترجمة لغات",
+      "correct_option": 2
+    }
+  },
+  {
+    "model": "quizzes.question",
+    "pk": 4,
+    "fields": {
+      "quiz": 2,
+      "text": "ما المقصود بـ NLP؟",
+      "option_1": "معالجة الصور",
+      "option_2": "تحليل الشبكات",
+      "option_3": "معالجة اللغة الطبيعية",
+      "option_4": "الرؤية الحاسوبية",
+      "correct_option": 3
+    }
+  }
+]

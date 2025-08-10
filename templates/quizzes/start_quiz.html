@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}📝 اختبار - {{ quiz.title }}{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto py-10 px-6">
+  <div class="bg-white shadow-xl rounded-xl p-8 border border-gray-200">
+    <h2 class="text-3xl font-bold text-indigo-800 mb-6">🧠 {{ quiz.title }}</h2>
+    <p class="text-gray-600 mb-4">⏱️ وقت الاختبار: <strong>{{ quiz.duration_minutes }} دقيقة</strong></p>
+
+    <form method="post" action="{% url 'submit_quiz' attempt.id %}" class="space-y-6">
+      {% csrf_token %}
+
+      {% for question in questions %}
+      <div class="border-l-4 border-indigo-400 bg-indigo-50 p-4 rounded-lg shadow-sm">
+        <p class="font-semibold text-gray-800 mb-2">📝 السؤال {{ forloop.counter }}: {{ question.text }}</p>
+
+        <div class="space-y-2 ml-4">
+          <label class="flex items-center space-x-2">
+            <input type="radio" name="question_{{ question.id }}" value="1" required>
+            <span>{{ question.option_1 }}</span>
+          </label>
+          <label class="flex items-center space-x-2">
+            <input type="radio" name="question_{{ question.id }}" value="2">
+            <span>{{ question.option_2 }}</span>
+          </label>
+          <label class="flex items-center space-x-2">
+            <input type="radio" name="question_{{ question.id }}" value="3">
+            <span>{{ question.option_3 }}</span>
+          </label>
+          <label class="flex items-center space-x-2">
+            <input type="radio" name="question_{{ question.id }}" value="4">
+            <span>{{ question.option_4 }}</span>
+          </label>
+        </div>
+      </div>
+      {% endfor %}
+
+      <div class="text-right">
+        <button type="submit"
+                class="bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-2 px-6 rounded-lg shadow">
+          ✅ إرسال الإجابات وتحليل النتائج
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

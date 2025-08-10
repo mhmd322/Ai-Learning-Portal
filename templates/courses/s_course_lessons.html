@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}دروس الكورس - {{ course.title }}{% endblock %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-6 py-10">
+  <div class="mb-8">
+    <h1 class="text-3xl font-bold text-indigo-800">📘 {{ course.title }}</h1>
+    <p class="text-gray-600 text-sm">📅 أنشئ في: {{ course.created_at|date:"Y/m/d" }}</p>
+  </div>
+
+  {% if lessons %}
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for lesson in lessons %}
+    <div class="bg-white border border-gray-200 p-6 rounded-xl shadow hover:shadow-lg transition">
+      <h3 class="text-lg font-bold text-indigo-700 mb-2">📄 {{ lesson.title }}</h3>
+      <p class="text-sm text-gray-600 mb-4">{{ lesson.content|truncatewords:20 }}</p>
+      <a href="{% url 'view_lesson' lesson.id %}" class="block mt-3 text-indigo-600 font-semibold hover:underline">
+        👁️ عرض الدرس
+      </a>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 rounded shadow">
+    🚫 لا توجد دروس مضافة بعد.
+  </div>
+  {% endif %}
+
+  <div class="mt-8">
+    <a href="{% url 'student_courses' %}" class="text-indigo-600 hover:underline font-semibold">
+      ← العودة إلى الكورسات
+    </a>
+  </div>
+</div>
+{% endblock %}

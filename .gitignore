@@ -1,0 +1,34 @@
+# بيئة بايثون الافتراضية
+venv/
+env/
+ENV/
+
+# ملفات بايثون المؤقتة
+__pycache__/
+*.py[cod]
+*.pyo
+
+# ملفات إعدادات Django
+*.log
+*.pot
+*.pyc
+*.sqlite3
+
+# إعدادات بيئات التطوير
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+
+# إعدادات نظام التشغيل
+.DS_Store
+Thumbs.db
+
+# ملفات الترجمة المؤقتة
+*.mo
+
+# ملفات رفع المستخدمين
+media/
+
+# ملفات static المجمعة
+staticfiles/

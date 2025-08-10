@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}منصة الذكاء التعليمي{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 min-h-screen flex flex-col">
+
+  <nav class="bg-gradient-to-l from-indigo-600 to-purple-600 text-white shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="{% url 'home' %}" class="text-2xl font-bold tracking-wide flex items-center gap-2">
+        🧠 منصة الذكاء التعليمي
+      </a>
+
+      <!-- Navigation Links -->
+      <div class="flex items-center gap-3">
+        {% if user.is_authenticated %}
+          <span class="bg-white text-indigo-700 font-semibold py-1 px-3 rounded-lg shadow text-sm">
+            👋 مرحباً، {{ user.full_name }}
+          </span>
+
+          {% if user.role == 'student' %}
+            <a href="{% url 'home' %}" class="hover:underline px-3 py-1">🏠 الرئيسية</a>
+            <a href="{% url 'student_courses' %}" class="hover:underline px-3 py-1">📖 كورساتي</a> <!-- جديدة -->
+            <a href="{% url 'student_quizzes' %}" class="hover:underline px-3 py-1">📝 اختباراتي</a>
+            <a href="{% url 'student_recommendations' %}" class="hover:underline px-3 py-1">🎯 توصياتي</a>
+
+
+
+
+          {% elif user.role == 'instructor' %}
+            <a href="{% url 'instructor_courses' %}" class="hover:underline px-3 py-1">📚 كورساتي</a>
+            <a href="{% url 'create_course' %}" class="hover:underline px-3 py-1">➕ إنشاء كورس</a>
+            <a href="{% url 'create_quiz' %}" class="hover:underline px-3 py-1">➕ إنشاء اختبار</a>
+          
+          {% elif user.role == 'admin' %}
+            <a href="{% url 'admin:index' %}" class="hover:underline px-3 py-1">🛠️ لوحة التحكم</a>
+          {% endif %}
+
+          <a href="{% url 'logout' %}" class="bg-white text-indigo-700 font-bold px-4 py-1 rounded hover:bg-indigo-100 transition">
+            تسجيل الخروج
+          </a>
+
+        {% else %}
+          <!-- زائر: روابط الطالب لكن توديه لتسجيل الدخول -->
+          <a href="{% url 'login' %}?next={% url 'home' %}" class="px-3 py-1 hover:underline">📚 الكورسات المتاحة</a>
+          <a href="{% url 'login' %}" class="px-3 py-1 hover:underline">📝 اختباراتي</a>
+          <a href="{% url 'login' %}?next={% url 'student_recommendations' %}" class="px-3 py-1 hover:underline">🎯 توصياتي</a>
+
+          <a href="{% url 'login' %}" class="px-3 py-1 hover:underline">تسجيل الدخول</a>
+          <a href="{% url 'register' %}" class="px-3 py-1 hover:underline">إنشاء حساب</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  <main class="flex-grow">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="bg-gray-100 text-center text-sm py-4 text-gray-500 mt-8">
+    &copy; 2025 منصة الذكاء التعليمي. جميع الحقوق محفوظة.
+  </footer>
+
+</body>
+</html>

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}نتيجة الاختبار{% endblock %}
+
+{% block content %}
+<div class="max-w-3xl mx-auto px-6 py-10">
+  <div class="bg-white shadow-lg rounded-xl border border-gray-200 p-8 text-center">
+    <h1 class="text-3xl font-bold text-indigo-800 mb-4">📊 نتائج اختبار "{{ quiz.title }}"</h1>
+
+    <div class="text-lg text-gray-700 mb-4">
+      لقد حصلت على <span class="font-bold text-indigo-700 text-2xl">{{ score }}%</span>
+    </div>
+
+    <!-- تقييم النتيجة -->
+    {% if score >= 90 %}
+      <div class="text-green-600 font-bold text-xl mb-4">🥇 ممتاز! أداء رائع 👏</div>
+    {% elif score >= 70 %}
+      <div class="text-blue-600 font-bold text-xl mb-4">✅ جيد جدًا! تابع التقدّم 💪</div>
+    {% elif score >= 50 %}
+      <div class="text-yellow-600 font-bold text-xl mb-4">🔄 مقبول! راجع الدرس لتحسين مستواك</div>
+    {% else %}
+      <div class="text-red-600 font-bold text-xl mb-4">❌ للأسف، تحتاج للمحاولة مجددًا 😔</div>
+    {% endif %}
+
+    <!-- ملاحظات AI -->
+    <div class="bg-indigo-50 border-l-4 border-indigo-500 text-indigo-800 p-4 rounded shadow text-sm mb-6">
+      🤖 تحليل ذكي: {{ recommendation }}
+    </div>
+
+    <!-- أزرار الإجراء -->
+    <div class="space-x-4 space-x-reverse mt-6">
+      {% if can_retry %}
+      <a href="{% url 'start_quiz' quiz.id %}" class="bg-yellow-500 hover:bg-yellow-600 text-white py-2 px-4 rounded shadow">
+        🔁 إعادة المحاولة
+      </a>
+      {% endif %}
+      <a href="{% url 'student_courses' %}" class="bg-indigo-600 hover:bg-indigo-700 text-white py-2 px-4 rounded shadow">
+        🏠 العودة إلى الدروس
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

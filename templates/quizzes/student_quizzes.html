@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}اختباراتي{% endblock %}
+{% block content %}
+<div class="max-w-4xl mx-auto py-8">
+    <h1 class="text-2xl font-bold mb-6">📝 اختباراتي</h1>
+    {% if quizzes %}
+        <ul class="space-y-4">
+            {% for quiz in quizzes %}
+                <li class="p-4 bg-white rounded-lg shadow flex justify-between items-center">
+                    <span class="font-semibold">{{ quiz.title }}</span>
+                    <a href="{% url 'start_quiz' quiz.id %}" class="bg-indigo-600 text-white px-4 py-1 rounded hover:bg-indigo-700 transition">
+                        ابدأ الاختبار
+                    </a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p class="text-gray-500">لا يوجد اختبارات حالياً.</p>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}📘 {{ lesson.title }}{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto px-6 py-10">
+  <!-- عنوان الدرس -->
+  <div class="mb-6">
+    <h1 class="text-3xl font-bold text-indigo-800 mb-2">📘 {{ lesson.title }}</h1>
+    <p class="text-gray-500 text-sm">من الكورس: <strong>{{ lesson.course.title }}</strong></p>
+  </div>
+
+  <!-- المحتوى -->
+  <div class="bg-white border border-gray-200 rounded-xl shadow p-6 leading-relaxed text-gray-800 text-lg">
+    {{ lesson.content|linebreaks }}
+  </div>
+
+  <!-- رسالة AI تحفيزية -->
+  <div class="mt-6 bg-indigo-100 border-l-4 border-indigo-500 p-4 rounded text-indigo-800 font-semibold text-sm shadow-sm">
+    🤖 ملاحظة ذكية: تذكّر أن تراجع هذا الدرس قبل تجربة الاختبار! نحن نتابع تقدمك.
+  </div>
+
+  <!-- زر العودة -->
+  <div class="mt-8">
+    <a href="{% url 'student_courses' %}" class="text-indigo-600 hover:underline font-semibold">
+      ← العودة إلى الكورسات
+    </a>
+  </div>
+</div>
+{% endblock %}
